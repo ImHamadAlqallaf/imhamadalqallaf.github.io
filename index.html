@@ -1,504 +1,165 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Hamad Rashed — Data Science & Software Engineering Portfolio. Automated AI-integrated solutions, scalable databases, and data-backed applications."
-  />
-  <title>Hamad Rashed — Data Science &amp; Software Engineering Portfolio</title>
-
-  <!-- Google Fonts: Space Grotesk (headings), Plus Jakarta Sans (body), JetBrains Mono (metrics & tech tags) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <!-- Prevent theme flash before CSS renders & mark JS enabled -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamad Rashed - Data Science &amp; Software Engineering</title>
   <script>
     (function () {
-      document.documentElement.classList.add("js-enabled");
       try {
         var saved = localStorage.getItem("portfolio-theme");
-        var prefersDark =
-          window.matchMedia &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches;
-        var theme = saved || (prefersDark ? "dark" : "light");
-        document.documentElement.setAttribute("data-theme", theme);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
     })();
   </script>
-
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- ==================== Navigation ==================== -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-mark" aria-label="Hamad Rashed Home">
-        <span class="brand-monogram" aria-hidden="true">HR</span>
-        <span class="brand-name">Hamad Rashed</span>
-      </a>
+      <a class="brand" href="#top">Hamad Rashed</a>
 
-      <nav class="primary-nav" id="primary-nav" aria-label="Primary sections">
-        <ul class="nav-list">
-          <li><a href="#brand-statement" class="nav-link">Brand Statement</a></li>
-          <li><a href="#languages" class="nav-link">Languages &amp; Stack</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
-          <li><a href="#background" class="nav-link">Background</a></li>
-          <li><a href="#connect" class="nav-link">Connect</a></li>
-        </ul>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#stack">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#connect">Connect</a>
       </nav>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Switch to dark mode"
-          aria-pressed="false"
-          title="Toggle light and dark mode"
-        >
-          <span class="theme-icon icon-sun" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-          </span>
-          <span class="theme-icon icon-moon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </span>
-          <span class="theme-label" id="theme-label">Dark</span>
-        </button>
-
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-        >
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-          <span class="menu-bar"></span>
-        </button>
-      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark mode">
+        Dark
+      </button>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- ==================== Hero Section ==================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-backdrop" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Data Scientist &amp; Software Engineer &middot; Bahrain</span>
-          </div>
-
-          <h1 id="hero-title" class="hero-title">
-            Turning complex data &amp; bottlenecks into
-            <span class="accent-gradient">intelligent applications.</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            I’m <strong>Hamad Rashed</strong>—combining a Bachelor of Programming from
-            Bahrain Polytechnic with specialized Data Science training to build
-            automated, AI-integrated solutions and scalable database architectures.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="#brand-statement" class="btn btn-secondary">Read Brand Statement</a>
-            <a href="#languages" class="btn btn-ghost">Languages &amp; Stack</a>
-          </div>
-        </div>
-
-        <aside class="hero-card reveal" aria-label="Portfolio highlights">
-          <div class="hero-card-header">
-            <span class="mono-label">PORTFOLIO.SNAPSHOT</span>
-            <span class="draft-badge">Draft v1</span>
-          </div>
-          <dl class="snapshot-list">
-            <div class="snapshot-item">
-              <dt>Focus Areas</dt>
-              <dd>Data Science, AI Workflows, Scalable Databases</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>Education</dt>
-              <dd>B.Sc. Programming (Bahrain Polytechnic) &amp; General Assembly Data Science</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>Experience</dt>
-              <dd>Two Software Engineering Internships</dd>
-            </div>
-            <div class="snapshot-item">
-              <dt>Core Languages</dt>
-              <dd>Python &middot; SQL &middot; NoSQL &middot; Web</dd>
-            </div>
-          </dl>
-        </aside>
+  <main id="main" class="container">
+    <section id="top" class="intro">
+      <p class="eyebrow">Data Science &amp; Software Engineering · Bahrain</p>
+      <h1>Hamad Rashed</h1>
+      <p class="lead">
+        Bachelor of Programming graduate from Bahrain Polytechnic completing Data Science training at General Assembly. I build clean data pipelines, practical machine learning models, and scalable SQL and NoSQL applications.
+      </p>
+      <div class="intro-links">
+        <a class="button-primary" href="#projects">View Projects</a>
+        <a class="button-secondary" href="#connect">Contact</a>
       </div>
     </section>
 
-    <!-- ==================== Brand Statement / About Me ==================== -->
-    <section class="section" id="brand-statement" aria-labelledby="brand-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">01 / Brand Statement</span>
-          <h2 id="brand-heading" class="section-title">About Me</h2>
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        I combine software engineering experience from internships with hands-on machine learning and exploratory data analysis. My focus is turning messy operational data and repetitive bottlenecks into dependable, straightforward applications for teams in Bahrain.
+      </p>
+    </section>
+
+    <section id="stack" class="section">
+      <h2>Skills &amp; Tools</h2>
+      <div class="two-col">
+        <div class="group">
+          <h3>Languages &amp; Data</h3>
+          <p>Python, SQL, HTML, CSS, JavaScript, Pandas, NumPy, Matplotlib, Seaborn, Missingno</p>
         </div>
-
-        <div class="brand-card reveal">
-          <blockquote class="brand-statement-text">
-            A results-driven Data Scientist and Programmer with hands-on software
-            engineering experience in building automated, AI-integrated solutions and
-            scalable database architectures. Combining a Bachelor of Programming from
-            Bahrain Polytechnic with specialized Data Science training, I bring a strong
-            foundation in SQL, relational and NoSQL databases, and AI workflow
-            integration developed across two software engineering internships. Skilled at
-            translating complex operational bottlenecks into streamlined, data-backed
-            applications, I am eager to drive analytical insights and intelligent
-            automation within Bahrain’s technology and enterprise sectors.
-          </blockquote>
-
-          <div class="pillars-grid" aria-label="Core professional strengths">
-            <div class="pillar">
-              <span class="pillar-index">01</span>
-              <h3>Analytical Rigor</h3>
-              <p>Cleaning large, messy datasets and surfacing clear statistical relationships that guide real decisions.</p>
-            </div>
-            <div class="pillar">
-              <span class="pillar-index">02</span>
-              <h3>Scalable Data Systems</h3>
-              <p>Designing structured SQL and flexible NoSQL architectures built for reliability and growth.</p>
-            </div>
-            <div class="pillar">
-              <span class="pillar-index">03</span>
-              <h3>AI-Integrated Automation</h3>
-              <p>Bridging software engineering and AI workflows to eliminate repetitive operational bottlenecks.</p>
-            </div>
-          </div>
+        <div class="group">
+          <h3>Machine Learning</h3>
+          <p>Scikit-Learn, Pipelines &amp; ColumnTransformer, Linear &amp; Regularized Models, KNN, Decision Trees, Ensembles, XGBoost, Isolation Forest, Imbalanced-Learn</p>
+        </div>
+        <div class="group">
+          <h3>Databases &amp; Pipelines</h3>
+          <p>Relational Databases, NoSQL Databases, Data Modeling, CSV Data Workflows</p>
+        </div>
+        <div class="group">
+          <h3>Apps &amp; Automation</h3>
+          <p>Streamlit, Jupyter Notebook, AI Workflow Integration, Process Automation</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== Languages & Technical Stack ==================== -->
-    <section class="section section-alt" id="languages" aria-labelledby="languages-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">02 / Languages &amp; Stack</span>
-          <h2 id="languages-heading" class="section-title">Languages &amp; Technical Toolkit</h2>
-          <p class="section-lead">
-            Technologies and languages used across my software engineering internships and
-            General Assembly Data Science projects.
-          </p>
-        </div>
+    <section id="projects" class="section">
+      <h2>Projects</h2>
 
-        <!-- Easy to update later: add or edit <li> items inside any skill-card below -->
-        <div class="skills-grid">
-          <article class="skill-card reveal">
-            <div class="skill-card-head">
-              <span class="skill-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6"></polyline>
-                  <polyline points="8 6 2 12 8 18"></polyline>
-                </svg>
-              </span>
-              <h3>Programming &amp; Query Languages</h3>
-            </div>
-            <ul class="tag-list">
-              <li class="tag tag-featured">Python</li>
-              <li class="tag tag-featured">SQL</li>
-              <li class="tag">HTML &amp; CSS</li>
-              <li class="tag">JavaScript</li>
-            </ul>
-          </article>
+      <article class="project">
+        <div class="project-meta">Project 01 · Interactive Web App</div>
+        <h3>Habit Tracker Web App</h3>
+        <p>
+          Built and deployed a habit tracking app with duplicate check-in prevention, 7-day streak tracking, completion-rate progress charts, and live CSV import and export.
+        </p>
+        <p class="tech">Python · Streamlit · Pandas</p>
+        <p class="project-link">
+          <a href="https://github.com/ImHamadAlqallaf/ga-project-habit-tracker" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </p>
+      </article>
 
-          <article class="skill-card reveal">
-            <div class="skill-card-head">
-              <span class="skill-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 3v18h18"></path>
-                  <path d="M18 17V9"></path>
-                  <path d="M13 17V5"></path>
-                  <path d="M8 17v-3"></path>
-                </svg>
-              </span>
-              <h3>Data Science &amp; Visualization</h3>
-            </div>
-            <ul class="tag-list">
-              <li class="tag tag-featured">Pandas</li>
-              <li class="tag">Matplotlib</li>
-              <li class="tag">Seaborn</li>
-              <li class="tag">Missingno</li>
-              <li class="tag">Jupyter Notebook</li>
-            </ul>
-          </article>
+      <article class="project">
+        <div class="project-meta">Project 02 · Exploratory Data Analysis</div>
+        <h3>YouTube Trending Videos EDA</h3>
+        <p>
+          Cleaned and deduplicated 161,470 multi-country trending records into 63,801 first-day entries. Engineered features showing a 0.71 views-to-likes correlation and nearly 3x higher median first-day views (49.6K to 148.6K) for consistent channels.
+        </p>
+        <p class="tech">Python · Pandas · Matplotlib · Seaborn · Missingno · Jupyter Notebook</p>
+        <p class="project-link">
+          <a href="https://github.com/ImHamadAlqallaf/ga-youtube-eda" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </p>
+      </article>
 
-          <article class="skill-card reveal">
-            <div class="skill-card-head">
-              <span class="skill-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
-                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
-                </svg>
-              </span>
-              <h3>Databases &amp; Architecture</h3>
-            </div>
-            <ul class="tag-list">
-              <li class="tag tag-featured">Relational Databases</li>
-              <li class="tag tag-featured">NoSQL Databases</li>
-              <li class="tag">Data Modeling</li>
-              <li class="tag">CSV Data Pipelines</li>
-            </ul>
-          </article>
-
-          <article class="skill-card reveal">
-            <div class="skill-card-head">
-              <span class="skill-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                  <rect x="9" y="9" width="6" height="6"></rect>
-                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-                </svg>
-              </span>
-              <h3>Apps &amp; AI Automation</h3>
-            </div>
-            <ul class="tag-list">
-              <li class="tag tag-featured">Streamlit</li>
-              <li class="tag tag-featured">AI Workflow Integration</li>
-              <li class="tag">Process Automation</li>
-              <li class="tag">Web App Deployment</li>
-            </ul>
-          </article>
-        </div>
-      </div>
+      <article class="project">
+        <div class="project-meta">Project 03 · Kaggle Competition</div>
+        <h3>Bahrain Rental Price Prediction</h3>
+        <p>
+          Ongoing regression project predicting monthly residential rent in Bahrain across structured data cleaning, exploratory analysis, and iterative model testing.
+        </p>
+        <p class="tech">Python · Pandas · Scikit-Learn · XGBoost · Jupyter Notebook</p>
+        <p class="project-link">
+          <a href="https://github.com/ImHamadAlqallaf/ga-kaggle-model-competition" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </p>
+      </article>
     </section>
 
-    <!-- ==================== Projects Section ==================== -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">03 / Featured Work</span>
-          <h2 id="projects-heading" class="section-title">General Assembly Data Science Projects</h2>
-          <p class="section-lead">
-            Selected exploratory data analysis and interactive application builds. Links
-            to repositories and live demos will be added as this portfolio expands.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="project-number">PROJECT 01</span>
-              <span class="project-type">Exploratory Data Analysis</span>
-            </div>
-
-            <h3 class="project-title">YouTube Trending Videos EDA</h3>
-
-            <p class="project-description">
-              Cleaned and deduplicated <strong>161,470</strong> multi-country trending
-              records into <strong>63,801</strong> first-day entries, engineering features
-              to uncover engagement correlations (<code>r = 0.71</code> views-to-likes)
-              and demonstrating that channel consistency tiers compound median first-day
-              views nearly <strong>3&times;</strong> (49.6K to 148.6K).
-            </p>
-
-            <div class="metrics-row" aria-label="Key project metrics">
-              <div class="metric-chip">
-                <span class="metric-value">161.5K &rarr; 63.8K</span>
-                <span class="metric-label">Deduplicated Entries</span>
-              </div>
-              <div class="metric-chip">
-                <span class="metric-value">r = 0.71</span>
-                <span class="metric-label">Views-to-Likes</span>
-              </div>
-              <div class="metric-chip">
-                <span class="metric-value">~3&times;</span>
-                <span class="metric-label">Median Views Lift</span>
-              </div>
-            </div>
-
-            <ul class="tag-list project-tags" aria-label="Tech stack">
-              <li class="tag">Python</li>
-              <li class="tag">Pandas</li>
-              <li class="tag">Matplotlib</li>
-              <li class="tag">Seaborn</li>
-              <li class="tag">Missingno</li>
-              <li class="tag">Jupyter Notebook</li>
-            </ul>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="project-number">PROJECT 02</span>
-              <span class="project-type">Interactive Web App</span>
-            </div>
-
-            <h3 class="project-title">Habit Tracker Web App</h3>
-
-            <p class="project-description">
-              Built and deployed an interactive web application with duplicate check-in
-              prevention, 7-day streak tracking, completion-rate progress charts, and live
-              CSV import/export data management.
-            </p>
-
-            <div class="metrics-row" aria-label="Key application features">
-              <div class="metric-chip">
-                <span class="metric-value">7-Day</span>
-                <span class="metric-label">Streak Tracking</span>
-              </div>
-              <div class="metric-chip">
-                <span class="metric-value">Live CSV</span>
-                <span class="metric-label">Import &amp; Export</span>
-              </div>
-              <div class="metric-chip">
-                <span class="metric-value">Guardrails</span>
-                <span class="metric-label">Duplicate Prevention</span>
-              </div>
-            </div>
-
-            <ul class="tag-list project-tags" aria-label="Tech stack">
-              <li class="tag">Python</li>
-              <li class="tag">Streamlit</li>
-              <li class="tag">Pandas</li>
-            </ul>
-          </article>
-        </div>
-
-        <!-- Draft placeholder note so future updates are straightforward -->
-        <div class="draft-callout reveal">
-          <span class="mono-label">UPCOMING</span>
-          <p>
-            Additional case studies, GitHub repository links, and live project demos will
-            be added in future iterations of this portfolio.
-          </p>
-        </div>
-      </div>
+    <section id="background" class="section">
+      <h2>Background</h2>
+      <ul class="clean-list">
+        <li>
+          <strong>Data Science Program - General Assembly</strong>
+          <span>Hands-on training in data cleaning, exploratory analysis, feature engineering, model evaluation, and supervised and unsupervised machine learning.</span>
+        </li>
+        <li>
+          <strong>Software Engineering Internships - Industry Practice</strong>
+          <span>Built automated, AI-integrated workflows and SQL and NoSQL database architectures to streamline operational tasks.</span>
+        </li>
+        <li>
+          <strong>Bachelor of Programming - Bahrain Polytechnic</strong>
+          <span>Core foundation in programming, relational and NoSQL databases, and software design.</span>
+        </li>
+      </ul>
     </section>
 
-    <!-- ==================== Background (Education & Experience) ==================== -->
-    <section class="section section-alt" id="background" aria-labelledby="background-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow">04 / Background</span>
-          <h2 id="background-heading" class="section-title">Education &amp; Experience</h2>
-        </div>
-
-        <div class="timeline-grid">
-          <article class="timeline-card reveal">
-            <span class="timeline-tag">Training</span>
-            <h3>Data Science Program</h3>
-            <p class="timeline-org">General Assembly</p>
-            <p class="timeline-desc">
-              Specialized hands-on training in exploratory data analysis, statistical
-              feature engineering, data visualization, and interactive data application
-              deployment.
-            </p>
-          </article>
-
-          <article class="timeline-card reveal">
-            <span class="timeline-tag">Experience</span>
-            <h3>Software Engineering Internships (&times;2)</h3>
-            <p class="timeline-org">Industry Practice</p>
-            <p class="timeline-desc">
-              Built automated, AI-integrated solutions and scalable SQL &amp; NoSQL
-              database architectures, translating operational bottlenecks into streamlined
-              applications.
-            </p>
-          </article>
-
-          <article class="timeline-card reveal">
-            <span class="timeline-tag">Degree</span>
-            <h3>Bachelor of Programming</h3>
-            <p class="timeline-org">Bahrain Polytechnic</p>
-            <p class="timeline-desc">
-              Strong computer science and software engineering foundation across
-              programming paradigms, relational/NoSQL databases, and system design.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== Connect Section ==================== -->
-    <section class="section" id="connect" aria-labelledby="connect-heading">
-      <div class="container">
-        <div class="connect-panel reveal">
-          <div class="connect-copy">
-            <span class="section-eyebrow">05 / Connect</span>
-            <h2 id="connect-heading" class="section-title">Let’s Connect</h2>
-            <p class="section-lead">
-              Interested in data science, AI automation, or software engineering
-              opportunities in Bahrain’s technology and enterprise sectors? Reach out
-              below.
-            </p>
-          </div>
-
-          <div class="connect-links">
-            <a
-              href="https://linkedin.com/in/hamad-rashed"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="connect-card"
-            >
-              <span class="connect-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                  <rect x="2" y="9" width="4" height="12"></rect>
-                  <circle cx="4" cy="4" r="2"></circle>
-                </svg>
-              </span>
-              <div>
-                <span class="connect-platform">LinkedIn</span>
-                <span class="connect-handle">linkedin.com/in/hamad-rashed</span>
-              </div>
-              <span class="connect-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-
-            <a
-              href="https://github.com/ImHamadAlqallaf"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="connect-card"
-            >
-              <span class="connect-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                </svg>
-              </span>
-              <div>
-                <span class="connect-platform">GitHub</span>
-                <span class="connect-handle">github.com/ImHamadAlqallaf</span>
-              </div>
-              <span class="connect-arrow" aria-hidden="true">&nearr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
+    <section id="connect" class="section">
+      <h2>Connect</h2>
+      <ul class="connect-list">
+        <li>
+          <span>Email</span>
+          <a href="mailto:hamadalqallafbusiness@gmail.com">hamadalqallafbusiness@gmail.com</a>
+        </li>
+        <li>
+          <span>LinkedIn</span>
+          <a href="https://linkedin.com/in/hamad-rashed" target="_blank" rel="noopener noreferrer">linkedin.com/in/hamad-rashed</a>
+        </li>
+        <li>
+          <span>GitHub</span>
+          <a href="https://github.com/ImHamadAlqallaf" target="_blank" rel="noopener noreferrer">github.com/ImHamadAlqallaf</a>
+        </li>
+      </ul>
     </section>
   </main>
 
-  <!-- ==================== Footer ==================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="current-year">2026</span> Hamad Rashed. Portfolio Draft.</p>
-      <a href="#top" class="back-to-top">Back to top &uarr;</a>
+      <span>© <span id="current-year">2026</span> Hamad Rashed</span>
+      <a href="#top">Back to top</a>
     </div>
   </footer>
 
